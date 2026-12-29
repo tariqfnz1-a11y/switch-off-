@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can you switch off?</title>
+<meta name="description" content="An interactive reflection on burnout in a relentless world.">
+<meta property="og:title" content="Can you switch off? Try it.">
+<meta property="og:description" content="Burnout is not always a personal failure to cope.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://YOUR-USERNAME.github.io/switch-off/preview.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b1e3f;--panel:#272b57;--ink:#eef0ff;--mute:#b4b8e0;--lamp:#ffd66b;--ping:#ff6f91;--calm:#7fd8c4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.65 'Bricolage Grotesque',system-ui,sans-serif;transition:background 1.5s}
+body.rest{background:#0d2b2c}
+section{max-width:680px;margin:auto;padding:72px 22px}
+h1{font-size:clamp(48px,12vw,104px);line-height:.95;margin:0 0 32px;font-weight:800}
+h2{font-size:clamp(28px,6vw,40px);line-height:1.1;margin:28px 0 16px}
+button{font:inherit;cursor:pointer;border:0;border-radius:99px;padding:12px 22px;background:var(--panel);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+.sw{width:150px;height:76px;padding:8px;background:var(--lamp)}.sw i{display:block;width:60px;height:60px;border-radius:50%;background:var(--bg);transform:translateX(74px);transition:.3s}
+.sw[aria-checked=false]{background:var(--panel)}.sw[aria-checked=false] i{transform:none;background:var(--mute)}
+.say{min-height:3.3em;color:var(--lamp)}
+.phone{height:390px;overflow:hidden;background:#10122a;border:8px solid var(--panel);border-radius:36px;padding:12px;max-width:340px;margin:auto}
+.note{display:block;width:100%;text-align:left;margin-bottom:8px;border-radius:14px;font-size:15px;animation:in .3s}
+@keyframes in{from{transform:translateY(-12px);opacity:0}}
+meter{width:100%;height:20px}
+input[type=range]{width:100%;accent-color:var(--lamp)}
+.day{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;margin:18px 0}.day b{height:64px;border-radius:4px;background:var(--calm);transition:.3s}
+.pair{display:block;width:100%;text-align:left;border-radius:18px;margin:12px 0;padding:18px 22px}
+.pair span{display:block;height:8px;border-radius:9px;background:var(--lamp);margin:8px 0;width:92%;transition:width 1s}
+.pair em{display:block;font-style:normal;color:var(--mute)}.pair.on em{color:var(--ping)}.pair.on span{width:24%;background:var(--ping)}
+#hold{display:block;margin:30px auto;width:200px;height:200px;border-radius:50%;font-weight:800;touch-action:none;user-select:none;-webkit-user-select:none;background:conic-gradient(var(--calm) calc(var(--p,0)*1%),var(--panel) 0);border:0}
+#hold span{display:grid;place-items:center;height:172px;margin:-2px -8px;border-radius:50%;background:var(--bg);width:172px;margin:auto}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(90%,340px);background:var(--ping);color:#1b1e3f;display:none;z-index:2}
+.pick{display:flex;flex-wrap:wrap;gap:10px}.pick button[aria-pressed=true]{background:var(--calm);color:#10122a}
+small{color:var(--mute);display:block}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<section>
+<h1>Can you switch off?</h1>
+<button class="sw" role="switch" aria-checked="true" aria-label="Switch off"><i></i></button>
+<p class="say" aria-live="polite">You are on. Tap to switch off.</p>
+<p>Perhaps we are not burning out because we have become less resilient, but because the world has become increasingly relentless.</p>
+</section>
+
+<section>
+<h2>Try to clear your phone</h2>
+<p>Tap each notification to answer it. See if you can reach zero.</p>
+<div class="phone" id="phone" aria-label="Simulated phone"></div>
+<p id="score" aria-live="polite">Answered: 0</p>
+<label>Mental load <meter id="load" min="0" max="12" high="8" low="4" optimum="0" value="0"></meter></label>
+</section>
+
+<section>
+<h2>Watch the boundary blur</h2>
+<p>Technology promised to simplify our lives, yet it has blurred the boundaries between work and rest, connection and isolation, and information and overload.</p>
+<input type="range" id="blur" min="0" max="100" value="0" aria-label="How always-on is your day?">
+<div class="day" id="day" aria-hidden="true"></div>
+<p id="hours" aria-live="polite"></p>
+<small>An illustrative day, midnight to midnight. Not research data.</small>
+</section>
+
+<section>
+<h2>More is not the same as better</h2>
+<p>Tap each one to see what it really gives us.</p>
+<div id="pairs"></div>
+</section>
+
+<section>
+<h2>Now try to rest for 10 seconds</h2>
+<p>When every spare moment becomes an opportunity to check, respond, compare, or achieve, genuine rest becomes increasingly elusive.</p>
+<p>Press and hold the circle. Don’t let go.</p>
+<button id="hold"><span id="label">Hold to rest</span></button>
+<p id="result" aria-live="polite" style="text-align:center"></p>
+</section>
+
+<section>
+<h2>It’s not only on you</h2>
+<p>Burnout is not always a personal failure to cope; sometimes, it is a profoundly human response to a world that rarely allows us to switch off.</p>
+<p>What will you protect this week?</p>
+<div class="pick"><button>An evening offline</button><button>A real lunch break</button><button>A slower morning</button><button>A call with a friend</button></div>
+<p class="say" id="pledge" aria-live="polite"></p>
+<button id="share">Copy link to share</button>
+</section>
+<button id="toast">“Quick question?” Tap to reply</button>
+
+<script>
+const $=id=>document.getElementById(id),sw=document.querySelector('.sw'),say=document.querySelector('.say');
+let tries=0;
+const replies=['“Just one quick email…” You’re back on.','A group chat lit up. Back on.','Someone else just posted a promotion. Back on.','Still on. It was never only about willpower.'];
+sw.onclick=()=>{if(sw.ariaChecked==='false')return;sw.ariaChecked='false';say.textContent='Off. Finally.';setTimeout(()=>{sw.ariaChecked='true';say.textContent=replies[Math.min(tries++,3)]},1100)};
+
+const msgs=['Boss: are you free for 5 mins?','Email: URGENT, re: re: re:','Family chat: 14 new messages','News: you won’t believe today','LinkedIn: they got promoted','Calendar: meeting moved to 7pm','Fitness: you missed your goal','Work chat: @you, thoughts?'];
+let done=0,n=0,seen=false;
+function load(){$('load').value=$('phone').children.length}
+function add(){const b=document.createElement('button');b.className='note';b.textContent=msgs[n++%msgs.length];
+b.onclick=()=>{b.remove();done++;$('score').textContent='Answered: '+done+'. More are on the way.';load();setTimeout(add,500);if(done%3==0)setTimeout(add,900)};
+$('phone').prepend(b);while($('phone').children.length>12)$('phone').lastChild.remove();load()}
+new IntersectionObserver(e=>seen=e[0].isIntersecting).observe($('phone'));
+setInterval(()=>{if(seen&&!document.hidden)add()},1800);add();
+
+for(let i=0;i<24;i++)$('day').append(document.createElement('b'));
+function paint(){const v=$('blur').value/100;let rest=0;[...$('day').children].forEach((c,h)=>{
+const sleep=h<7||h>22,work=h>8&&h<17,leak=!work&&((h*7)%24)/24<v;
+c.style.background=work||leak?'var(--ping)':sleep?'var(--panel)':'var(--calm)';if(!work&&!leak&&!sleep)rest++});
+$('hours').textContent='Hours left for waking rest: '+rest}
+$('blur').oninput=paint;paint();
+
+[['More accessible','not necessarily more connected'],['More informed','not necessarily more at peace'],['More productive','not necessarily more fulfilled']].forEach(([a,b])=>{
+const x=document.createElement('button');x.className='pair';x.ariaPressed='false';x.innerHTML='<strong>'+a+'</strong><span></span><em>But are we?</em>';
+x.onclick=()=>{const on=x.classList.toggle('on');x.ariaPressed=on;x.querySelector('em').textContent=on?'But '+b+'.':'But are we?'};$('pairs').append(x)});
+
+const hold=$('hold');let timer,t=0,broke=0;
+function stop(msg){if(!timer)return;clearInterval(timer);timer=0;$('toast').style.display='none';hold.style.setProperty('--p',0);$('label').textContent='Hold to rest';if(msg)$('result').textContent=msg}
+function start(){if(timer)return;t=0;document.body.classList.remove('rest');$('result').textContent='';
+timer=setInterval(()=>{t+=.1;hold.style.setProperty('--p',t*10);$('label').textContent=Math.max(0,Math.ceil(10-t))+'…';
+if(t>3&&t<7)$('toast').style.display='block';else $('toast').style.display='none';
+if(t>=10){stop('You made it. Ten quiet seconds. When did you last take them?');document.body.classList.add('rest')}},100)}
+const gave=()=>stop('Interrupted after '+Math.floor(t)+' seconds. Rest is harder than it sounds.');
+hold.onpointerdown=e=>{hold.releasePointerCapture(e.pointerId);start()};
+['pointerup','pointercancel','pointerleave'].forEach(k=>hold.addEventListener(k,gave));
+hold.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();start()}};hold.onkeyup=gave;hold.onblur=gave;hold.oncontextmenu=e=>e.preventDefault();
+$('toast').onclick=()=>stop('You replied. Rest can wait, again.');
+
+document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.pick button').forEach(o=>o.ariaPressed=o===b);$('pledge').textContent=b.textContent+'. Put it in your calendar like any other commitment.'});
+$('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('share').textContent='Link copied'}catch(e){$('share').textContent='Copy the link from your address bar'}};
+</script></body></html>
